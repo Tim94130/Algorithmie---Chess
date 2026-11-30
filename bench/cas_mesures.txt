@@ -1,0 +1,60 @@
+# Cas de mesure du sujet D. Une ligne par cas : <algorithme> <N> [tout]
+#
+# Lancement (depuis le dossier principal) :
+#   python scripts/mesurer.py --cmd "c/reines" --langage C --cas bench/cas_mesures.txt --sortie results/mesures.csv
+#   python scripts/mesurer.py --cmd "python python/reines.py" --langage Python --cas bench/cas_mesures.txt --sortie results/mesures.csv
+#
+# Certains cas dépassent 60 secondes en Python (et naif 32 en C selon la machine) :
+# le script les note DEPASSEMENT. C'est un résultat, à commenter dans le rapport.
+
+# ---- Chercher UN placement : N = 8 à 32 ----
+naif 8
+naif 12
+naif 16
+naif 20
+naif 24
+naif 28
+naif 32
+tableaux 8
+tableaux 12
+tableaux 16
+tableaux 20
+tableaux 24
+tableaux 28
+tableaux 32
+minconflits 8
+minconflits 12
+minconflits 16
+minconflits 20
+minconflits 24
+minconflits 28
+minconflits 32
+
+# ---- Approfondissement : grands parkings ----
+minconflits 100
+minconflits 1000
+minconflits 10000
+
+# ---- Compter TOUS les placements : N = 4 à 14 ----
+naif 4 tout
+naif 5 tout
+naif 6 tout
+naif 7 tout
+naif 8 tout
+naif 9 tout
+naif 10 tout
+naif 11 tout
+naif 12 tout
+naif 13 tout
+naif 14 tout
+tableaux 4 tout
+tableaux 5 tout
+tableaux 6 tout
+tableaux 7 tout
+tableaux 8 tout
+tableaux 9 tout
+tableaux 10 tout
+tableaux 11 tout
+tableaux 12 tout
+tableaux 13 tout
+tableaux 14 tout

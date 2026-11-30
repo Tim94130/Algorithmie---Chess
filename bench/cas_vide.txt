@@ -1,0 +1,4 @@
+# Mesure d'un programme vide, pour connaître la mémoire de base de chaque langage.
+#   python scripts/mesurer.py --cmd "c/vide" --langage C --cas bench/cas_vide.txt --sortie results/memoire_base.csv
+#   python scripts/mesurer.py --cmd "python python/vide.py" --langage Python --cas bench/cas_vide.txt --sortie results/memoire_base.csv
+vide 1
