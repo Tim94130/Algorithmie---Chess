@@ -106,3 +106,8 @@ Les mesures Python prennent du temps : certains cas dépassent 60 secondes et so
 ## Machine de mesure
 
 À compléter : processeur, mémoire, système, `gcc --version`, `python3 --version`.
+
+## Contributeurs
+
+- Aymen Kerrouche
+- Aymen Atif
