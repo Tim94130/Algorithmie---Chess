@@ -1,0 +1,23 @@
+# Vérifie que les deux approches du socle donnent la même sortie.
+# Ici, l'algorithme est dans la commande, et chaque ligne donne seulement N [tout].
+#
+# Lancement (depuis le dossier principal) :
+#   python scripts/comparer.py --cmd1 "c/reines naif" --cmd2 "c/reines tableaux" --cas tests/cas_socle.txt
+#   python scripts/comparer.py --cmd1 "python python/reines.py naif" --cmd2 "python python/reines.py tableaux" --cas tests/cas_socle.txt
+1
+2
+3
+4
+5
+6
+8
+12
+16
+20
+1 tout
+2 tout
+3 tout
+4 tout
+6 tout
+8 tout
+10 tout

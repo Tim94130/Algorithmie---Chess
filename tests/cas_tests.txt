@@ -1,0 +1,59 @@
+# Cas de test du sujet D. Une ligne par cas : <algorithme> <N> [tout]
+# Le sujet D n'a pas de fichier de données : N est donné directement.
+#
+# Lancement (depuis le dossier principal) :
+#   python scripts/comparer.py --cmd1 "c/reines" --cmd2 "python python/reines.py" --cas tests/cas_tests.txt
+
+# ---- Cas normaux ----
+naif 8
+tableaux 8
+minconflits 8
+naif 5
+tableaux 6
+tableaux 12
+minconflits 20
+minconflits 100
+naif 6 tout
+tableaux 8 tout
+naif 8 tout
+
+# ---- Cas limites ----
+# N = 1 : une seule caméra, en colonne 0
+naif 1
+tableaux 1
+minconflits 1
+naif 1 tout
+tableaux 1 tout
+# N = 2 et N = 3 : aucun placement possible
+naif 2
+tableaux 2
+minconflits 2
+naif 2 tout
+tableaux 2 tout
+naif 3
+tableaux 3
+minconflits 3
+naif 3 tout
+tableaux 3 tout
+
+# ---- Entrées invalides (les deux versions s'arrêtent avec le code 1) ----
+# N vaut 0 ou est négatif
+naif 0
+tableaux -5
+minconflits 0
+# N n'est pas un nombre entier
+naif abc
+tableaux 4.5
+naif 8x
+# l'option n'est pas tout
+naif 8 toto
+tableaux 8 TOUT
+# min-conflits ne sait pas compter tous les placements
+minconflits 8 tout
+# algorithme inconnu
+inconnu 8
+# il manque N, ou il y a trop d'arguments
+naif
+naif 8 tout tout
+# N trop grand (on refuse au-delà de 20000 pour ne jamais planter)
+naif 999999
