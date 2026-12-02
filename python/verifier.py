@@ -17,13 +17,20 @@ Affiche VALIDE (code 0) ou INVALIDE <raison> (code 1).
 import sys
 
 
+def est_entier_naturel(texte):
+    """True si texte ne contient que des chiffres 0 à 9 (au moins un).
+    On n'utilise pas str.isdigit() : il accepte aussi '²' ou '٣',
+    que int() refuse ensuite (le programme planterait)."""
+    return texte != "" and all(c in "0123456789" for c in texte)
+
+
 def invalide(raison):
     print("INVALIDE " + raison)
     sys.exit(1)
 
 
 def main():
-    if len(sys.argv) != 2 or not sys.argv[1].isdigit():
+    if len(sys.argv) != 2 or not est_entier_naturel(sys.argv[1]) or int(sys.argv[1]) < 1:
         print("ERREUR utilisation : verifier.py <N>  (sortie du programme sur l'entree)", file=sys.stderr)
         sys.exit(1)
     n = int(sys.argv[1])
@@ -46,7 +53,7 @@ def main():
 
     # 2. Chaque colonne est un entier entre 0 et N - 1.
     for i in range(n):
-        if not colonnes[i].isdigit() or int(colonnes[i]) >= n:
+        if not est_entier_naturel(colonnes[i]) or int(colonnes[i]) >= n:
             invalide(f"colonne incorrecte sur la ligne {i} : {colonnes[i]}")
     colonnes = [int(c) for c in colonnes]
 
