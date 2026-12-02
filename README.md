@@ -107,6 +107,60 @@ Les mesures Python prennent du temps : certains cas dépassent 60 secondes et so
 
 À compléter : processeur, mémoire, système, `gcc --version`, `python3 --version`.
 
+## Commandes utiles pour le projet
+
+### Tester les algorithmes
+
+```powershell
+# Se placer dans le dossier
+cd "c:\Users\aymen\Downloads\OneDrive_1_02-12-2026\Solution\Algorithmie---Chess-main"
+
+# Tester un algorithme avec Python
+python python/reines.py naif 8
+python python/reines.py tableaux 8
+python python/reines.py minconflits 100
+
+# Compter tous les placements possibles
+python python/reines.py naif 8 tout
+python python/reines.py tableaux 8 tout
+
+# Vérifier qu'une solution est valide
+python python/reines.py minconflits 100 | python python/verifier.py 100
+```
+
+### Comparer les algorithmes
+
+```powershell
+# Comparer naif et tableaux (doivent donner les mêmes résultats)
+python scripts/comparer.py --cmd1 "python python/reines.py naif" --cmd2 "python python/reines.py tableaux" --cas tests/cas_socle.txt
+
+# Comparer tous les cas de test
+python scripts/comparer.py --cmd1 "python python/reines.py" --cmd2 "python python/reines.py" --cas tests/cas_tests.txt
+```
+
+### Mesurer les performances
+
+```powershell
+# Installer matplotlib pour les graphiques (si nécessaire)
+pip install matplotlib
+
+# Mesurer les performances avec un fichier de cas rapide
+python scripts/mesurer.py --cmd "python python/reines.py" --langage Python --cas bench/cas_demo.txt --sortie results/mesures_demo.csv
+
+# Mesurer avec tous les cas (long, certains dépassent 60 secondes)
+python scripts/mesurer.py --cmd "python python/reines.py" --langage Python --cas bench/cas_mesures.txt --sortie results/mesures.csv
+
+# Générer les graphiques à partir des mesures
+python scripts/graphiques.py results/mesures_demo.csv
+```
+
+### Résultats
+
+Les fichiers générés se trouvent dans le dossier `results/` :
+- `mesures_demo.csv` ou `mesures.csv` : données de performance
+- `temps_placement.png` : graphique pour chercher UN placement
+- `temps_tout.png` : graphique pour compter TOUS les placements
+
 ## Contributeurs
 
 - Aymen Kerrouche
