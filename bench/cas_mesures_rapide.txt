@@ -1,0 +1,46 @@
+# Cas de mesure rapides (sans les cas qui prennent trop de temps)
+
+# ---- Chercher UN placement : N = 8 à 32 ----
+naif 8
+naif 12
+naif 16
+naif 20
+naif 24
+tableaux 8
+tableaux 12
+tableaux 16
+tableaux 20
+tableaux 24
+tableaux 28
+minconflits 8
+minconflits 12
+minconflits 16
+minconflits 20
+minconflits 24
+minconflits 28
+minconflits 32
+
+# ---- Approfondissement : grands parkings ----
+minconflits 100
+minconflits 1000
+minconflits 10000
+
+# ---- Compter TOUS les placements : N = 4 à 12 ----
+naif 4 tout
+naif 5 tout
+naif 6 tout
+naif 7 tout
+naif 8 tout
+naif 9 tout
+naif 10 tout
+naif 11 tout
+naif 12 tout
+tableaux 4 tout
+tableaux 5 tout
+tableaux 6 tout
+tableaux 7 tout
+tableaux 8 tout
+tableaux 9 tout
+tableaux 10 tout
+tableaux 11 tout
+tableaux 12 tout

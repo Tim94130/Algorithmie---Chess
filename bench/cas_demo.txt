@@ -1,0 +1,31 @@
+# Cas de démonstration rapides pour l'analyse
+
+# ---- Chercher UN placement ----
+naif 8
+naif 12
+naif 16
+naif 20
+tableaux 8
+tableaux 12
+tableaux 16
+tableaux 20
+tableaux 24
+minconflits 8
+minconflits 12
+minconflits 16
+minconflits 20
+minconflits 24
+minconflits 32
+minconflits 100
+minconflits 1000
+
+# ---- Compter TOUS les placements ----
+naif 4 tout
+naif 6 tout
+naif 8 tout
+naif 10 tout
+tableaux 4 tout
+tableaux 6 tout
+tableaux 8 tout
+tableaux 10 tout
+tableaux 12 tout
